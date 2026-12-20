@@ -620,6 +620,20 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .mobile-cta .btn{min-height:50px;padding:11px 14px;font-size:15px}
     .mobile-cta .btn-ghost{background:rgba(255,255,255,.08)}
   }
+
+  /* TV news ticker — skills marquee (moves left to right) */
+  .ticker{background:var(--lime);color:#0a1628;overflow:hidden;border-block:2px solid #0a1628;padding:12px 0}
+  .ticker-track{display:flex;width:max-content;animation:ticker-ltr 32s linear infinite;will-change:transform}
+  .ticker:hover .ticker-track,.ticker:focus-within .ticker-track{animation-play-state:paused}
+  .ticker-list{display:flex;align-items:center;gap:0;list-style:none;margin:0;padding:0}
+  .ticker-list li{font-family:"Archivo",sans-serif;font-weight:800;font-size:17px;letter-spacing:.02em;white-space:nowrap;padding:0 14px}
+  .ticker-list li::after{content:"◆";margin-left:28px;font-size:12px;vertical-align:middle}
+  @keyframes ticker-ltr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+  @media (prefers-reduced-motion:reduce){
+    .ticker-track{animation:none;transform:none;width:auto}
+    .ticker{overflow-x:auto}
+    .ticker-list[aria-hidden="true"]{display:none}
+  }
 </style>
 <!-- Meta Pixel: NextReach Marketing BD -->
 <script>
@@ -703,6 +717,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 </section>
+
+
+<!-- Skills ticker -->
+<div class="ticker" aria-label="Our skills and services">
+  <div class="ticker-track">
+    <ul class="ticker-list"><li>Meta Ads</li><li>B2B Lead Generation</li><li>Google Ads</li><li>SEO</li><li>Pixel Setup</li><li>GTM</li><li>GA4</li><li>Conversions API</li><li>Retargeting</li><li>Email Marketing</li><li>Landing Page</li><li>Free Audit</li><li>7-Day Trial</li></ul>
+    <ul class="ticker-list" aria-hidden="true"><li>Meta Ads</li><li>B2B Lead Generation</li><li>Google Ads</li><li>SEO</li><li>Pixel Setup</li><li>GTM</li><li>GA4</li><li>Conversions API</li><li>Retargeting</li><li>Email Marketing</li><li>Landing Page</li><li>Free Audit</li><li>7-Day Trial</li></ul>
+  </div>
+</div>
 
 <!-- Fact strip -->
 <div class="strip" aria-label="NextReach Marketing at a glance">
