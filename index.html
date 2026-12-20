@@ -482,6 +482,22 @@
   .skip{position:absolute;left:-9999px;top:0;background:var(--lime);color:#0a1628;padding:12px 18px;font-weight:800;z-index:99;border-radius:0 0 12px 0}
   .skip:focus{left:0}
 </style>
+<!-- Meta Pixel: NextReach Marketing BD -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1474655051003487');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1474655051003487&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -1288,6 +1304,225 @@
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  if (typeof window.fbq !== 'function') return;
+
+  var pagePath = location.pathname + location.hash;
+
+  function track(event, params) {
+    fbq('track', event, params || {});
+  }
+  function trackCustom(event, params) {
+    fbq('trackCustom', event, params || {});
+  }
+  function cleanText(el) {
+    return (el && el.textContent ? el.textContent : '')
+      .replace(/\s+/g, ' ').trim().slice(0, 100);
+  }
+  function sectionOf(el) {
+    var s = el && el.closest ? el.closest('section[id]') : null;
+    return s ? s.id : 'unknown';
+  }
+
+  /* ---------- ViewContent: services section seen ---------- */
+  var servicesSeen = false;
+  function fireServicesView() {
+    if (servicesSeen) return;
+    servicesSeen = true;
+    track('ViewContent', {
+      content_name: 'Services — Meta Ads & B2B Lead Generation',
+      content_category: 'Services',
+      content_type: 'section',
+      page_path: pagePath
+    });
+  }
+  var servicesEl = document.getElementById('services');
+  if (servicesEl && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { fireServicesView(); io.disconnect(); }
+      });
+    }, { threshold: 0.3 });
+    io.observe(servicesEl);
+  }
+
+  /* ---------- ViewContent: service order buttons ---------- */
+  document.querySelectorAll('a[data-order]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      track('ViewContent', {
+        content_name: a.getAttribute('data-order'),
+        content_category: 'Service CTA',
+        content_type: 'service',
+        section: sectionOf(a),
+        page_path: pagePath
+      });
+    });
+  });
+
+  /* ---------- CTAClick (custom): every .btn click ---------- */
+  document.querySelectorAll('a.btn, button.btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      trackCustom('CTAClick', {
+        button_text: cleanText(btn),
+        button_href: btn.getAttribute('href') || '',
+        service: btn.getAttribute('data-order') || '',
+        section: sectionOf(btn),
+        page_path: pagePath
+      });
+    });
+  });
+
+  /* ---------- Contact: email click + DM AUDIT ---------- */
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      track('Contact', {
+        contact_method: 'email',
+        link_text: cleanText(a),
+        section: sectionOf(a),
+        page_path: pagePath
+      });
+    });
+  });
+  // Facebook / Instagram links = DM AUDIT route on this site
+  document.querySelectorAll(
+    'a[href*="facebook.com/NextReachMarketingBD"], a[href*="instagram.com/nextreachmarketingbd"]'
+  ).forEach(function (a) {
+    a.addEventListener('click', function () {
+      track('Contact', {
+        contact_method: a.href.indexOf('instagram') > -1 ? 'instagram_dm' : 'facebook_dm',
+        link_text: cleanText(a),
+        section: sectionOf(a),
+        page_path: pagePath
+      });
+    });
+  });
+
+  /* ---------- OutboundClick (custom): FB / IG / YT ---------- */
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) {
+    var host = '';
+    try { host = new URL(a.href).hostname; } catch (e) { return; }
+    if (host === location.hostname) return;
+    a.addEventListener('click', function () {
+      var platform = 'other';
+      if (host.indexOf('facebook') > -1) platform = 'Facebook';
+      else if (host.indexOf('instagram') > -1) platform = 'Instagram';
+      else if (host.indexOf('youtube') > -1) platform = 'YouTube';
+      trackCustom('OutboundClick', {
+        platform: platform,
+        destination: a.href,
+        link_text: cleanText(a),
+        section: sectionOf(a),
+        page_path: pagePath
+      });
+    });
+  });
+
+  /* ---------- InitiateCheckout: order form first focus ---------- */
+  var checkoutStarted = false;
+  var orderForm = document.getElementById('panelOrder');
+  if (orderForm) {
+    orderForm.addEventListener('focusin', function () {
+      if (checkoutStarted) return;
+      checkoutStarted = true;
+      var svc = document.getElementById('oService');
+      track('InitiateCheckout', {
+        content_name: svc ? svc.value : 'Order form',
+        content_category: 'Order',
+        page_path: pagePath
+      });
+    });
+  }
+
+  /* ---------- Lead: order / contact form submit ----------
+     NOTE: forms on this site open the visitor's email app
+     (mailto). Lead = visitor pressed submit with the form
+     filled; it is NOT a confirmed received order.          */
+  function leadFrom(formId, formName) {
+    var form = document.getElementById(formId);
+    if (!form) return;
+    form.addEventListener('submit', function () {
+      var svc = document.getElementById('oService');
+      var subj = document.getElementById('cSubject');
+      track('Lead', {
+        content_name: formName === 'order'
+          ? (svc ? svc.value : 'Order')
+          : (subj ? subj.value : 'Contact'),
+        content_category: formName,
+        page_path: pagePath
+      });
+    });
+  }
+  leadFrom('panelOrder', 'order');
+  leadFrom('panelContact', 'contact');
+
+  /* Copy-email / copy-order buttons = strong intent */
+  ['copyEmail', 'copyOrder'].forEach(function (id) {
+    var b = document.getElementById(id);
+    if (b) b.addEventListener('click', function () {
+      trackCustom('CopyIntent', { button_id: id, page_path: pagePath });
+    });
+  });
+
+  /* ---------- FAQOpen (custom) ---------- */
+  document.querySelectorAll('#faq details').forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      var q = d.querySelector('summary');
+      trackCustom('FAQOpen', {
+        question: cleanText(q),
+        page_path: pagePath
+      });
+    });
+  });
+
+  /* ---------- ScrollDepth (custom): 25/50/75/90% ---------- */
+  var scrollFired = {};
+  function onScroll() {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    if (max <= 0) return;
+    var pct = Math.round((window.scrollY / max) * 100);
+    [25, 50, 75, 90].forEach(function (mark) {
+      if (pct >= mark && !scrollFired[mark]) {
+        scrollFired[mark] = true;
+        trackCustom('ScrollDepth', { percent: mark, page_path: pagePath });
+      }
+    });
+  }
+  var scrollTick = false;
+  window.addEventListener('scroll', function () {
+    if (scrollTick) return;
+    scrollTick = true;
+    requestAnimationFrame(function () { onScroll(); scrollTick = false; });
+  }, { passive: true });
+  onScroll();
+
+  /* ---------- TimeOnPage (custom): 30s / 60s ---------- */
+  [30, 60].forEach(function (sec) {
+    setTimeout(function () {
+      if (document.visibilityState === 'visible') {
+        trackCustom('TimeOnPage', { seconds: sec, page_path: pagePath });
+      }
+    }, sec * 1000);
+  });
+
+  /* ---------- SectionView (custom): which section reached ---------- */
+  if ('IntersectionObserver' in window) {
+    var seenSections = {};
+    var sio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting && en.target.id && !seenSections[en.target.id]) {
+          seenSections[en.target.id] = true;
+          trackCustom('SectionView', { section: en.target.id, page_path: pagePath });
+        }
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('section[id]').forEach(function (s) { sio.observe(s); });
+  }
 })();
 </script>
 </body>
