@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abuhurairaassami.github.io/nextreach-marketing/sitemap.xml
