@@ -1856,6 +1856,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var s = el && el.closest ? el.closest('section[id]') : null;
     return s ? s.id : 'unknown';
   }
+  /* Dedupe: same event+button counts once per session, repeated clicks ignored */
+  var seenEvents = {};
+  try { seenEvents = JSON.parse(sessionStorage.getItem('nr_seen_events') || '{}'); } catch (e) { seenEvents = {}; }
+  function once(key) {
+    if (seenEvents[key]) return false;
+    seenEvents[key] = 1;
+    try { sessionStorage.setItem('nr_seen_events', JSON.stringify(seenEvents)); } catch (e) {}
+    return true;
+  }
 
   /* ---------- ViewContent: services section seen ---------- */
   var servicesSeen = false;
@@ -1882,6 +1891,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* ---------- ViewContent: service order buttons ---------- */
   document.querySelectorAll('a[data-order]').forEach(function (a) {
     a.addEventListener('click', function () {
+      if (!once('ViewContent|' + a.getAttribute('data-order'))) return;
       track('ViewContent', {
         content_name: a.getAttribute('data-order'),
         content_category: 'Service CTA',
@@ -1895,6 +1905,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* ---------- CTAClick (custom): every .btn click ---------- */
   document.querySelectorAll('a.btn, button.btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
+      if (!once('CTAClick|' + cleanText(btn) + '|' + (btn.getAttribute('href') || '') + '|' + sectionOf(btn))) return;
       trackCustom('CTAClick', {
         button_text: cleanText(btn),
         button_href: btn.getAttribute('href') || '',
@@ -1908,6 +1919,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* ---------- Contact: email click + DM AUDIT ---------- */
   document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
     a.addEventListener('click', function () {
+      if (!once('Contact|email|' + sectionOf(a))) return;
       track('Contact', {
         contact_method: 'email',
         link_text: cleanText(a),
@@ -1921,6 +1933,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     'a[href*="facebook.com/NextReachMarketingBD"], a[href*="instagram.com/nextreachmarketingbd"]'
   ).forEach(function (a) {
     a.addEventListener('click', function () {
+      if (!once('Contact|' + a.href)) return;
       track('Contact', {
         contact_method: a.href.indexOf('instagram') > -1 ? 'instagram_dm' : 'facebook_dm',
         link_text: cleanText(a),
@@ -1940,6 +1953,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (host.indexOf('facebook') > -1) platform = 'Facebook';
       else if (host.indexOf('instagram') > -1) platform = 'Instagram';
       else if (host.indexOf('youtube') > -1) platform = 'YouTube';
+      if (!once('OutboundClick|' + a.href)) return;
       trackCustom('OutboundClick', {
         platform: platform,
         destination: a.href,
@@ -1974,6 +1988,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     var form = document.getElementById(formId);
     if (!form) return;
     form.addEventListener('submit', function () {
+      if (!once('Lead|' + formId)) return;
       var svc = document.getElementById('oService');
       var subj = document.getElementById('cSubject');
       track('Lead', {
@@ -1992,6 +2007,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   ['copyEmail', 'copyOrder'].forEach(function (id) {
     var b = document.getElementById(id);
     if (b) b.addEventListener('click', function () {
+      if (!once('CopyIntent|' + id)) return;
       trackCustom('CopyIntent', { button_id: id, page_path: pagePath });
     });
   });
@@ -2001,6 +2017,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     d.addEventListener('toggle', function () {
       if (!d.open) return;
       var q = d.querySelector('summary');
+      if (!once('FAQOpen|' + cleanText(q))) return;
       trackCustom('FAQOpen', {
         question: cleanText(q),
         page_path: pagePath
