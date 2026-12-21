@@ -140,7 +140,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         { "@type": "Question", "name": "How does the 7-day trial work?", "acceptedAnswer": { "@type": "Answer", "text": "We set up or rebuild one focused campaign (or one targeted lead list), launch it, watch the numbers daily, and report back at the end of the week with what happened and what we recommend next. You see how we work before committing to anything longer." } },
         { "@type": "Question", "name": "Which businesses do you work with?", "acceptedAnswer": { "@type": "Answer", "text": "Local service businesses in the USA, UK, Canada, Australia, Germany and UAE — home services first: plumbing, HVAC, roofing and cleaning companies — plus B2B companies and startups that need a steady pipeline of decision-maker leads." } },
         { "@type": "Question", "name": "Do you guarantee results or Google rankings?", "acceptedAnswer": { "@type": "Answer", "text": "No honest agency can guarantee a specific number of leads, sales or a #1 Google ranking, and we will not pretend otherwise. What we do guarantee is a clear plan, careful setup, transparent reporting and honest communication about what the numbers say." } },
-        { "@type": "Question", "name": "How do I order or get started?", "acceptedAnswer": { "@type": "Answer", "text": "Use the order form on this page, email nextreachmarketing.bd@gmail.com, or message us the word AUDIT on Facebook or Instagram. The form opens your email app with your order details pre-filled — just press send." } },
+        { "@type": "Question", "name": "How do I order or get started?", "acceptedAnswer": { "@type": "Answer", "text": "Use the order form on this page, email nextreachmarketing.bd@gmail.com, or message us the word AUDIT on Facebook or Instagram. Submit the form and it sends straight to our inbox — we reply within 24 hours." } },
         { "@type": "Question", "name": "Do you offer other digital marketing services?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Meta Ads and B2B Lead Generation are our core services, and we also offer Google, TikTok, LinkedIn, X, Reddit, Quora, Pinterest, Snapchat and Amazon Ads, SEO, content, social media, podcast, PR and reputation management, email, WhatsApp and SMS marketing, AI chatbots, funnels, landing pages, app and marketplace marketing, webinar marketing, creative design, and tracking setup with Meta Pixel, Google Tag Manager and GA4. Choose any service in the order form." } },
         { "@type": "Question", "name": "What does it cost to start?", "acceptedAnswer": { "@type": "Answer", "text": "The audit is free. B2B lead-list packages are available at $40, $50 and $80 price points, with exact scope confirmed before payment. Meta Ads management is custom-priced after your audit; ad spend is separate and paid to Meta." } },
         { "@type": "Question", "name": "Do I have to sign a long contract?", "acceptedAnswer": { "@type": "Answer", "text": "No. Start with the free audit or the 7-day trial. If we continue together, scope, price and reporting are agreed in writing first." } },
@@ -1284,7 +1284,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </details>
       <details>
         <summary>How do I order or get started?<span class="plus" aria-hidden="true">+</span></summary>
-        <p class="a">Use the <a href="#order">order form below</a>, email <a href="mailto:nextreachmarketing.bd@gmail.com">nextreachmarketing.bd@gmail.com</a>, or message us the word <strong>AUDIT</strong> on Facebook or Instagram. The form opens your email app with your order details pre-filled — just press send.</p>
+        <p class="a">Use the <a href="#order">order form below</a>, email <a href="mailto:nextreachmarketing.bd@gmail.com">nextreachmarketing.bd@gmail.com</a>, or message us the word <strong>AUDIT</strong> on Facebook or Instagram. Submit the form and it sends straight to our inbox — we reply within 24 hours.</p>
       </details>
       <details>
         <summary>Do you offer other digital marketing services?<span class="plus" aria-hidden="true">+</span></summary>
@@ -1712,6 +1712,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }
   function val(id){ return document.getElementById(id).value.trim(); }
+  function sendDirect(subject, body, replyEmail, statusEl, okMsg){
+    statusEl.className = "form-status";
+    statusEl.textContent = "Sending…";
+    fetch("https://formsubmit.co/ajax/" + EMAIL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify({ _subject: subject, message: body, email: replyEmail, _replyto: replyEmail, _template: "table" })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if(d && (d.success === "true" || d.success === true)){
+        statusEl.className = "form-status ok";
+        statusEl.textContent = okMsg;
+      } else { throw new Error("send failed"); }
+    }).catch(function(){
+      openMail(subject, body);
+      statusEl.className = "form-status ok";
+      statusEl.textContent = "Your email app should now open with your details pre-filled — just press Send. Or email " + EMAIL + " directly.";
+    });
+  }
   function openMail(subject, body){
     var a = document.createElement("a");
     a.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) +
@@ -1764,9 +1782,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       return;
     }
     var subject = "Order: " + val("oService") + " — " + val("oBusiness");
-    openMail(subject, orderText());
-    orderStatus.className = "form-status ok";
-    orderStatus.textContent = "Your email app should now open with your order pre-filled — just press Send. If nothing opened, use “Copy order details instead” and email it to " + EMAIL + ".";
+    sendDirect(subject, orderText(), val("oEmail"), orderStatus,
+      "✓ Order sent to NextReach Marketing BD. We will reply to your email within 24 hours.");
   });
 
   /* Copy helpers with fallback */
@@ -1821,9 +1838,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     }
     var body = "Hi NextReach Marketing,\n\n" + val("cMsg") +
       "\n\n— " + val("cName") + " (" + val("cEmail") + ")";
-    openMail(val("cSubject") + " — " + val("cName"), body);
-    contactStatus.className = "form-status ok";
-    contactStatus.textContent = "Your email app should now open with your message pre-filled — just press Send.";
+    sendDirect(val("cSubject") + " — " + val("cName"), body, val("cEmail"), contactStatus,
+      "✓ Message sent to NextReach Marketing BD. We will reply to your email within 24 hours.");
   });
 
   /* Clear error state as user fixes fields */
