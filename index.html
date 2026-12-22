@@ -1359,7 +1359,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <span class="ic" aria-hidden="true">📋</span>
             <div>
               <b>Use the order form</b>
-              <span>Choose your package and fill in the details. Submitting opens your email app with everything pre-filled — you just press send, so your order reaches us directly.</span>
+              <span>Choose your package and fill in the details. Submit the form and it sends straight to our inbox — you will also get an automatic thank-you email.</span>
             </div>
           </div>
         </div>
@@ -1372,11 +1372,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
 
         <!-- ORDER FORM -->
-        <form id="panelOrder" role="tabpanel" aria-labelledby="tabOrder" novalidate>
+        <form id="panelOrder" role="tabpanel" aria-labelledby="tabOrder" action="https://formsubmit.co/nextreachmarketing.bd@gmail.com" method="POST">
+          <input type="hidden" name="_subject" id="orderSubject" value="New Order — NextReach Marketing BD" />
+          <input type="hidden" name="_autoresponse" value="Thank you for contacting NextReach Marketing BD. We received your request and will reply within 24 hours with your free audit plan. — NextReach Marketing BD" />
+          <input type="hidden" name="_next" value="https://nextreachmarketingbd.github.io/?sent=1#order" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+          
           <div class="form-grid">
             <div class="field full">
               <label for="oService">Choose your package / service <span class="req">*</span></label>
-              <select id="oService" required>
+              <select id="oService" name="service" required>
                 <option value="">— Select a service —</option>
                 <optgroup label="Start here">
                   <option>Free Marketing Audit</option>
@@ -1463,29 +1469,29 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="field">
               <label for="oName">Your name <span class="req">*</span></label>
-              <input id="oName" type="text" autocomplete="name" placeholder="e.g. John Smith" required />
+              <input id="oName" name="name" type="text" autocomplete="name" placeholder="e.g. John Smith" required />
               <span class="err">Please enter your name.</span>
             </div>
             <div class="field">
               <label for="oBusiness">Business name <span class="req">*</span></label>
-              <input id="oBusiness" type="text" autocomplete="organization" placeholder="e.g. Smith Plumbing LLC" required />
+              <input id="oBusiness" name="business" type="text" autocomplete="organization" placeholder="e.g. Smith Plumbing LLC" required />
               <span class="err">Please enter your business name.</span>
             </div>
             <div class="field">
               <label for="oEmail">Your email <span class="req">*</span></label>
-              <input id="oEmail" type="email" autocomplete="email" placeholder="you@yourbusiness.com" required />
+              <input id="oEmail" name="email" type="email" autocomplete="email" placeholder="you@yourbusiness.com" required />
               <span class="err">Please enter a valid email address.</span>
             </div>
             <div class="field">
               <label for="oCountry">Country</label>
-              <select id="oCountry">
+              <select id="oCountry" name="country">
                 <option>USA</option><option>United Kingdom</option><option>Canada</option>
                 <option>Australia</option><option>Germany</option><option>UAE</option><option>Other</option>
               </select>
             </div>
             <div class="field">
               <label for="oIndustry">Industry</label>
-              <select id="oIndustry">
+              <select id="oIndustry" name="industry">
                 <option>Plumbing</option><option>HVAC / Heating</option><option>Roofing</option>
                 <option>Cleaning Services</option><option>Other Home Service</option>
                 <option>Other Local Business</option><option>B2B Company</option><option>Startup</option>
@@ -1493,7 +1499,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="field">
               <label for="oBudget">Monthly ad budget (optional)</label>
-              <select id="oBudget">
+              <select id="oBudget" name="monthly_ad_budget">
                 <option value="">Not sure yet</option>
                 <option>Under $500</option><option>$500 – $1,000</option>
                 <option>$1,000 – $3,000</option><option>$3,000+</option>
@@ -1502,37 +1508,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="field full">
               <label for="oLink">Facebook page or website (optional)</label>
-              <input id="oLink" type="url" inputmode="url" placeholder="https://facebook.com/yourbusiness" />
+              <input id="oLink" name="facebook_or_website" type="url" inputmode="url" placeholder="https://facebook.com/yourbusiness" />
             </div>
             <div class="field full">
               <label for="oMsg">Anything we should know? (optional)</label>
-              <textarea id="oMsg" placeholder="Service area, best-selling jobs, current ads, goals…"></textarea>
+              <textarea id="oMsg" name="message" placeholder="Service area, best-selling jobs, current ads, goals…"></textarea>
             </div>
           </div>
-          <p class="form-note"><span aria-hidden="true">📧</span><span><strong>How ordering works:</strong> this page doesn't store your details. When you submit, your email app opens with your order pre-filled to <strong>nextreachmarketing.bd@gmail.com</strong> — just press <strong>Send</strong> and your order reaches us.</span></p>
+          <p class="form-note"><span aria-hidden="true">📧</span><span><strong>How ordering works:</strong> submit and your order goes straight to <strong>nextreachmarketing.bd@gmail.com</strong>. You will receive an automatic thank-you email, and we reply within 24 hours.</span></p>
           <div class="form-actions">
-            <button class="btn btn-lime" type="submit">Send My Order by Email <span class="arr" aria-hidden="true">→</span></button>
+            <button class="btn btn-lime" type="submit">Send My Order <span class="arr" aria-hidden="true">→</span></button>
             <button class="btn btn-outline" type="button" id="copyOrder">Copy order details instead</button>
             <p class="form-status" id="orderStatus" role="status" aria-live="polite"></p>
           </div>
         </form>
 
         <!-- CONTACT FORM -->
-        <form id="panelContact" role="tabpanel" aria-labelledby="tabContact" novalidate hidden>
+        <form id="panelContact" role="tabpanel" aria-labelledby="tabContact" action="https://formsubmit.co/nextreachmarketing.bd@gmail.com" method="POST" hidden>
+          <input type="hidden" name="_subject" id="contactSubject" value="New Message — NextReach Marketing BD" />
+          <input type="hidden" name="_autoresponse" value="Thank you for contacting NextReach Marketing BD. We received your request and will reply within 24 hours with your free audit plan. — NextReach Marketing BD" />
+          <input type="hidden" name="_next" value="https://nextreachmarketingbd.github.io/?sent=1#order" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+          
           <div class="form-grid">
             <div class="field">
               <label for="cName">Your name <span class="req">*</span></label>
-              <input id="cName" type="text" autocomplete="name" placeholder="e.g. Jane Doe" required />
+              <input id="cName" name="name" type="text" autocomplete="name" placeholder="e.g. Jane Doe" required />
               <span class="err">Please enter your name.</span>
             </div>
             <div class="field">
               <label for="cEmail">Your email <span class="req">*</span></label>
-              <input id="cEmail" type="email" autocomplete="email" placeholder="you@yourbusiness.com" required />
+              <input id="cEmail" name="email" type="email" autocomplete="email" placeholder="you@yourbusiness.com" required />
               <span class="err">Please enter a valid email address.</span>
             </div>
             <div class="field full">
               <label for="cSubject">Subject</label>
-              <select id="cSubject">
+              <select id="cSubject" name="subject_topic">
                 <option>Question about Meta Ads</option>
                 <option>Question about B2B Lead Generation</option>
                 <option>Question about the Free Audit</option>
@@ -1543,13 +1555,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
             <div class="field full">
               <label for="cMsg">Your message <span class="req">*</span></label>
-              <textarea id="cMsg" placeholder="Tell us about your business and what you're trying to achieve…" required></textarea>
+              <textarea id="cMsg" name="message" placeholder="Tell us about your business and what you're trying to achieve…" required></textarea>
               <span class="err">Please write a short message.</span>
             </div>
           </div>
-          <p class="form-note"><span aria-hidden="true">📧</span><span>Submitting opens your email app with your message pre-filled to <strong>nextreachmarketing.bd@gmail.com</strong> — just press <strong>Send</strong>.</span></p>
+          <p class="form-note"><span aria-hidden="true">📧</span><span>Submit and your message goes straight to <strong>nextreachmarketing.bd@gmail.com</strong>. You will receive an automatic thank-you email.</span></p>
           <div class="form-actions">
-            <button class="btn btn-lime" type="submit">Send Message by Email <span class="arr" aria-hidden="true">→</span></button>
+            <button class="btn btn-lime" type="submit">Send Message <span class="arr" aria-hidden="true">→</span></button>
             <p class="form-status" id="contactStatus" role="status" aria-live="polite"></p>
           </div>
         </form>
@@ -1569,7 +1581,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="policy-grid">
       <article class="policy-card" id="privacy">
         <h3>Privacy Policy</h3>
-        <p>The order and contact forms open your email app; this page does not store your form details. We use information you email us only to reply, prepare your audit or order, and deliver agreed work.</p>
+        <p>The order and contact forms send your details to our email inbox; this page does not store them. We use the information only to reply, prepare your audit or order, and deliver agreed work.</p>
         <p>This site uses Meta Pixel, Google Tag Manager and Google Analytics to understand visits, clicks and enquiries. Do not send passwords, card details or sensitive documents by email.</p>
       </article>
       <article class="policy-card" id="refunds">
@@ -1712,33 +1724,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
   function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); }
   function val(id){ return document.getElementById(id).value.trim(); }
-  function sendDirect(subject, body, replyEmail, statusEl, okMsg){
-    statusEl.className = "form-status";
-    statusEl.textContent = "Sending…";
-    fetch("https://formsubmit.co/ajax/" + EMAIL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ _subject: subject, message: body, email: replyEmail, _replyto: replyEmail, _template: "table" })
-    }).then(function(r){ return r.json(); }).then(function(d){
-      if(d && (d.success === "true" || d.success === true)){
-        statusEl.className = "form-status ok";
-        statusEl.textContent = okMsg;
-      } else { throw new Error("send failed"); }
-    }).catch(function(){
-      openMail(subject, body);
-      statusEl.className = "form-status ok";
-      statusEl.textContent = "Your email app should now open with your details pre-filled — just press Send. Or email " + EMAIL + " directly.";
-    });
-  }
-  function openMail(subject, body){
-    var a = document.createElement("a");
-    a.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) +
-             "&body=" + encodeURIComponent(body);
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-  }
-
   function orderText(){
     var lines = [
       "Hi NextReach Marketing,",
@@ -1775,15 +1760,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   var orderStatus = document.getElementById("orderStatus");
   panelOrder.addEventListener("submit", function(e){
-    e.preventDefault();
     if(!validateOrder()){
+      e.preventDefault();
       orderStatus.className = "form-status bad";
       orderStatus.textContent = "Please fill in the highlighted fields, then submit again.";
       return;
     }
-    var subject = "Order: " + val("oService") + " — " + val("oBusiness");
-    sendDirect(subject, orderText(), val("oEmail"), orderStatus,
-      "✓ Order sent to NextReach Marketing BD. We will reply to your email within 24 hours.");
+    document.getElementById("orderSubject").value = "Order: " + val("oService") + " — " + val("oBusiness");
+    orderStatus.className = "form-status";
+    orderStatus.textContent = "Sending… please complete the quick security check if shown.";
   });
 
   /* Copy helpers with fallback */
@@ -1822,7 +1807,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   /* Contact form */
   var contactStatus = document.getElementById("contactStatus");
   panelContact.addEventListener("submit", function(e){
-    e.preventDefault();
     var ok = true, firstBad = null;
     [["cName", val("cName") !== ""],
      ["cEmail", validEmail(val("cEmail"))],
@@ -1831,15 +1815,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if(!setInvalid(input, !c[1])){ ok = false; if(!firstBad) firstBad = input; }
     });
     if(!ok){
+      e.preventDefault();
       contactStatus.className = "form-status bad";
       contactStatus.textContent = "Please fill in the highlighted fields, then submit again.";
       if(firstBad) firstBad.focus();
       return;
     }
-    var body = "Hi NextReach Marketing,\n\n" + val("cMsg") +
-      "\n\n— " + val("cName") + " (" + val("cEmail") + ")";
-    sendDirect(val("cSubject") + " — " + val("cName"), body, val("cEmail"), contactStatus,
-      "✓ Message sent to NextReach Marketing BD. We will reply to your email within 24 hours.");
+    document.getElementById("contactSubject").value = val("cSubject") + " — " + val("cName");
+    contactStatus.className = "form-status";
+    contactStatus.textContent = "Sending… please complete the quick security check if shown.";
   });
 
   /* Clear error state as user fixes fields */
@@ -1849,6 +1833,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   });
 
   document.getElementById("year").textContent = new Date().getFullYear();
+  if(new URLSearchParams(location.search).get("sent") === "1"){
+    orderStatus.className = "form-status ok";
+    orderStatus.textContent = "✓ Thank you! Your message was sent to NextReach Marketing BD. Check your email for our automatic thank-you reply — we will reply within 24 hours.";
+  }
 })();
 </script>
 <script>
@@ -1997,9 +1985,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   }
 
   /* ---------- Lead: order / contact form submit ----------
-     NOTE: forms on this site open the visitor's email app
-     (mailto). Lead = visitor pressed submit with the form
-     filled; it is NOT a confirmed received order.          */
+     Forms POST directly to FormSubmit inbox. Lead = visitor submitted the filled form.          */
   function leadFrom(formId, formName) {
     var form = document.getElementById(formId);
     if (!form) return;
